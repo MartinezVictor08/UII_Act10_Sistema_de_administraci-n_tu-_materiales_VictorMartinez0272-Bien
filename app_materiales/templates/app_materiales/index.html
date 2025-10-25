@@ -1,0 +1,110 @@
+{% extends "app_materiales/base.html" %}
+
+{% block body %}
+    <h3 class="m-4">Ver Materiales</h3>
+    <div class="row">
+        <div class="col-12">
+            {% if materiales %}
+            <div class="card bg-light ms-4 me-4 mb-4">
+                <div class="card-header">
+                    <i class="fa-solid fa-list-check fa-lg"></i> Inventario de Materiales
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Tipo</th>
+                                        <th scope="col">Proveedor</th>
+                                        <th scope="col">Costo Unitario</th>
+                                        <th scope="col">Stock</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for material in materiales %}
+                                        <tr>
+                                            <td>{{ material.nombre_material }}</td>
+                                            <td>{{ material.tipo_material }}</td>
+                                            <td>{{ material.proveedor }}</td>
+                                            <td>${{ material.costo_unitario }}</td>
+                                            <td>{{ material.en_stock }}</td>
+                                            <td>
+                                                <button type="button" class="btn btn-success me-1" href="{% url 'view_material' material.id %}" data-bs-toggle="modal" data-bs-target="#myModal{{material.id}}">
+                                                   <i class="fa-solid fa-circle-info fa-lg"></i>
+                                                </button>
+
+                                                <div class="modal" id="myModal{{material.id}}" tabindex="-1" aria-labelledby="myModalLabel1" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title">
+                                                                    Material: {{ material.nombre_material }}
+                                                                </h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true"></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <ul class="list-unstyled">
+                                                                    <li>Nombre: <strong>{{ material.nombre_material }}</strong></li>
+                                                                    <li>Tipo: <strong>{{ material.tipo_material }}</strong></li>
+                                                                    <li>Proveedor: <strong>{{ material.proveedor }}</strong></li>
+                                                                    <li>Costo Unitario: <strong>${{ material.costo_unitario }}</strong></li>
+                                                                    <li>Stock: <strong>{{ material.en_stock }}</strong></li>
+                                                                </ul>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <a class="btn btn-warning me-1" href="{% url 'edit' material.id %}">
+                                                    <i class="fa-solid fa-pen-to-square fa-lg"></i>
+                                                </a>
+
+                                                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#delete{{material.id}}">
+                                                    <i class="fa-solid fa-trash fa-lg"></i>
+                                                </button>
+
+                                                <div class="modal fade" id="delete{{material.id}}" tabindex="-1" aria-labelledby="myModalLabel2_{{material.id}}" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="myModalLabel_{{material.id}}"> 
+                                                                    Eliminar Material: {{ material.nombre_material }}
+                                                                </h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <p>¿Estás seguro de eliminar este Material?</p>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <form action="{% url 'delete' material.id %}" method="POST">
+                                                                    {% csrf_token %}
+                                                                    <input type="submit" class="btn btn-danger" value="Eliminar">
+                                                                </form>
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </p>
+                </div>
+            </div>
+            {% else %}
+                <h5 class="alert alert-primary ms-4 me-4">No se encontró ningún material.</h5>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
